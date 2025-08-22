@@ -1,0 +1,172 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SecuNetra - Insights</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <nav>
+  <span class="fw-bold">SecuNetra</span>
+  <div>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'rewards' %}">Rewards</a>
+    <a href="{% url 'insights' %}">Insights</a>
+    <a href="{% url 'digest' %}">Weekly Digest</a>
+    <button id="toggle-mode" class="toggle-mode">☀️ Light Mode</button>
+  </div>
+</nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>Your Data, Your Rules</h2>
+      <ul>
+        <li>Your data stays private</li>
+        <li>You decide what’s shared</li>
+        <li>Delete anytime</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Data Insights</h3>
+      <div class="chart">[Chart Placeholder]</div>
+    </div>
+
+    <div class="card">
+      <h3>Impact Tracker</h3>
+      <p>Your points = <strong>5 meals donated</strong></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>  
+
+    // Dark/Light mode toggle
+document.addEventListener("DOMContentLoaded", () => {
+  const toggleBtn = document.getElementById("toggle-mode");
+  toggleBtn.addEventListener("click", () => {
+    document.body.classList.toggle("light");
+    toggleBtn.textContent = document.body.classList.contains("light") ? "🌙 Dark Mode" : "☀️ Light Mode";
+  });
+});
+
+  </script>
+</body>
+
+<style> 
+
+  /* Global styling */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #111;
+  color: #eee;
+  margin: 0;
+  padding: 0;
+}
+
+/* Light mode */
+body.light {
+  background-color: #f8f9fa;
+  color: #111;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 2rem;
+}
+
+/* Cards */
+.card {
+  background-color: #1a1a1a;
+  padding: 1.5rem;
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+body.light .card {
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.btn-primary {
+  background: #635bff;
+  color: white;
+}
+.btn-outline {
+  border: 1px solid #635bff;
+  color: #635bff;
+}
+
+/* Navbar */
+nav {
+  background: #1f1f1f;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav a {
+  color: #eee;
+  margin-left: 1rem;
+  text-decoration: none;
+}
+body.light nav {
+  background: #fff;
+  color: #111;
+}
+nav .toggle-mode {
+  cursor: pointer;
+  padding: 6px 12px;
+  border: 1px solid #444;
+  border-radius: 8px;
+}
+
+/* Progress bar */
+.progress {
+  height: 10px;
+  background: #333;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: #635bff;
+  width: 60%;
+}
+
+/* Insights Chart placeholder */
+.chart {
+  height: 200px;
+  background: #222;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+}
+body.light .chart {
+  background: #eaeaea;
+  color: #555;
+}
+
+</style>
+</html>

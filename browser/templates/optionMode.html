@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Mode Selection</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f3f7fd;
+      }
+      .container {
+        text-align: center;
+        background-color: #ffffff;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        max-width: 400px;
+        width: 90%;
+      }
+      h2 {
+        color: #2b3eff;
+        margin-bottom: 1rem;
+      }
+      p {
+        color: #333;
+        margin-bottom: 1rem;
+      }
+      .radio-group {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-bottom: 1rem;
+      }
+      .radio-label {
+        font-size: 1.2rem;
+        color: #333;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .radio-input {
+        width: 1.2rem;
+        height: 1.2rem;
+      }
+      .message {
+        display: none;
+        margin: 1rem auto;
+        text-align: center;
+        font-size: 0.9rem;
+        color: #555;
+      }
+      .next-button {
+        margin-top: 1rem;
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        color: white;
+        background-color: #2b3eff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .next-button:hover {
+        background-color: #1f3fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>We give the power back to you</h2>
+      <p>Choose your mode</p>
+
+      <div class="radio-group">
+        <input type="radio" id="rewards" name="mode" class="radio-input" />
+        <label for="rewards" class="radio-label">Rewards</label>
+
+        <input type="radio" id="privacy" name="mode" class="radio-input" />
+        <label for="privacy" class="radio-label">Privacy</label>
+      </div>
+
+      <div id="message" class="message">
+        <p id="info-text"></p>
+        <button id="next-button" class="next-button">Next</button>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("rewards")
+        .addEventListener("change", function () {
+          if (this.checked) {
+            showMessage(
+              "In rewards mode we create value by collecting browsing data. You will be awarded points for this data which you can redeem for rewards like products, vouchers, or donations to charity."
+            );
+          }
+        });
+
+      document
+        .getElementById("privacy")
+        .addEventListener("change", function () {
+          if (this.checked) {
+            showMessage(
+              "Your data will be kept private and secure. We also block adverts and stop trackers, whichever mode you select."
+            );
+          }
+        });
+
+      function showMessage(message) {
+        document.getElementById("info-text").textContent = message;
+        document.getElementById("message").style.display = "block";
+        document.getElementById("next-button").style.display = "inline-block";
+      }
+
+      document
+        .getElementById("next-button")
+        .addEventListener("click", function () {
+          const isRewardsSelected = document.getElementById("rewards").checked;
+          if (isRewardsSelected) {
+            // Redirect to the frequency selection page for "Rewards" mode
+            window.location.href = "{% url 'option' %}"; // Update with actual URL
+          } else {
+            // Redirect to another page for "Privacy" mode
+            window.location.href = "{% url 'privacy' %}"; // Update with actual URL
+          }
+        });
+    </script>
+  </body>
+</html>

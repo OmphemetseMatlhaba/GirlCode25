@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Mode</title>
+  <style>
+    /* Basic Styling */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: #1a2b5e;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      font-size: 1.8em;
+      color: #1a2b5e;
+    }
+
+    p.subtitle {
+      font-size: 1.2em;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    /* Modal and Rewards Section Styling */
+    .modal-content, .rewards-section {
+      background-color: white;
+      padding: 20px 40px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      max-width: 600px;
+      width: 100%;
+      margin: 20px 0;
+    }
+
+    .button {
+      background-color: #0056b3;
+      color: white;
+      padding: 12px 25px;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .button:hover {
+      background-color: #003f88;
+    }
+
+    /* Rewards Section Specific Styling */
+    .rewards-section h2 {
+      font-size: 1.8em;
+      color: #0056b3;
+      margin-bottom: 5px;
+    }
+
+    .rewards-section p {
+      font-size: 1em;
+      color: #555;
+    }
+
+    .image-placeholder {
+      margin-top: 20px;
+      width: 80%;
+      max-width: 300px;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Privacy Mode Modal -->
+  <div class="modal-content">
+    <h1>Data Breach </h1>
+    <p class="subtitle">We are excited to have you on board</p>
+    <h2>You’re in privacy mode</h2>
+    <p>Enjoy ad-free browsing, disabled third-party tracking, and blocked cookie popups.</p>
+    <p>You’re not sharing your data with us, you're missing out on rewards.</p>
+  </div>
+
+  <!-- Rewards Section -->
+  <div class="rewards-section">
+    <h2>Want to earn points?</h2>
+    <p>Share your browsing and earn</p>
+    <button id="earnRewardsBtn" class="button">Start earning Rewards now</button>
+  </div>
+
+  <script>
+    // Elements
+    const finishBtn = document.getElementById("finishBtn");
+    const earnRewardsBtn = document.getElementById("earnRewardsBtn");
+
+    // Event to start earning rewards (show message for now)
+    earnRewardsBtn.addEventListener("click", () => {
+  window.location.href = "{% url 'option' %}"; // Replace with your actual URL
+});
+  </script>
+
+</body>
+</html>

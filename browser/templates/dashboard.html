@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecuNetra Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .sidebar {
+      height: 100vh;
+      background: #556585; /* dark blue */
+      color: white;
+      padding-top: 1rem;
+      position: fixed;
+      width: 220px;
+    }
+    .sidebar a {
+      color: white;
+      display: block;
+      padding: 0.8rem 1rem;
+      text-decoration: none;
+    }
+    .sidebar a:hover {
+      background: #2563eb;
+      border-radius: 5px;
+    }
+    .content {
+      margin-left: 220px;
+      padding: 2rem;
+    }
+    .card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h4 class="px-3 mb-4">SecuNetra</h4>
+    <a href="{% url 'dashboard' %}">📊 Dashboard</a>
+    <a href="https://1drv.ms/x/c/c83abaa853efaf25/IQSTSijWcWEqT4IlA8ApjJGTAYykM-ZZZDb847U0-X_RuVE?em=2&wdHideGridlines=True&wdHideHeaders=True&wdDownloadButton=True&wdInConfigurator=True&wdInConfigurator=True">💾 My Data</a>
+    <a href="{% url 'rewards' %}">🎁 Rewards</a>
+    <a href="#">📜 POPIA Compliance</a>
+    <a href="{% url 'browser' %}">⚙️ Settings</a>
+   
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-light bg-white shadow-sm rounded mb-4">
+      <div class="container-fluid justify-content-between">
+        <span class="navbar-brand mb-0 h5">Dashboard</span>
+        <div>
+          <span class="me-3 fw-bold">Welcome, Rejoice</span>
+          <img src="https://via.placeholder.com/40" class="rounded-circle" alt="User">
+        </div>
+      </div>
+    </nav>
+
+    <!-- Stats Row -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-4">
+        <div class="card p-3">
+          <h6>Total Earnings</h6>
+          <h3 class="fw-bold">R 4,250.00</h3>
+          <small class="text-success">+18% this month</small>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3">
+          <h6>Data Value</h6>
+          <h3 class="fw-bold">R 15,890</h3>
+          <small class="text-muted">Estimated worth of your compliant data under POPIA</small>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3">
+          <h6>Reward Points</h6>
+          <h3 class="fw-bold">12,300 pts</h3>
+          <small class="text-info">Redeem at Takealot, Checkers, or airtime</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Insights & POPIA Activity -->
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card p-3">
+          <h6>Data Sharing Breakdown (POPIA Compliant)</h6>
+          <canvas id="insightsChart"></canvas>
+          <small class="text-muted">You’ve granted consent for these categories in line with POPIA</small>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card p-3">
+          <h6>Recent POPIA-Compliant Activity</h6>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">Shared shopping trends (with consent) <span class="float-end text-success">+R 350</span></li>
+            <li class="list-group-item">Redeemed Takealot voucher <span class="float-end text-danger">-1,200 pts</span></li>
+            <li class="list-group-item">Approved anonymised browsing data <span class="float-end text-success">+R 420</span></li>
+            <li class="list-group-item">Location data denied (protected) <span class="float-end text-muted">No earnings</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap + Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const ctx = document.getElementById('insightsChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Shopping', 'Browsing', 'Location', 'Financial', 'Health'],
+        datasets: [{
+          data: [40, 25, 10, 15, 10],
+          backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#ef4444', '#6b7280'],
+        }]
+      },
+      options: {
+        plugins: {
+          legend: {
+            position: 'bottom'
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
